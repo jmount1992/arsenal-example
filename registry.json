@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "serial": 1,
+  "platform": {
+    "latest": "0.1.0",
+    "versions": {
+      "0.1.0": {
+        "framework_version": "0.1.0",
+        "framework_commit": "725f235535447b06d21d73c2bc9502a9343b8aa6",
+        "config_tree": "fc625b2c065f6a9f29bd7169466dbfe7444d74f6"
+      }
+    }
+  },
+  "entrypoint": {
+    "latest": "0.1.0",
+    "versions": {
+      "0.1.0": {
+        "bundles": {
+          "darwin-amd64": {
+            "url": "https://github.com/jmount1992/arsenal-example/releases/download/v0.1.0/arsenal-example-v0.1.0-darwin-amd64.zip",
+            "sha256": "f60ef2b6f59ba072540504a1ca8c5660005e15ba739cb916aa4a82eb804b5374",
+            "size_bytes": 3616619
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/jmount1992/arsenal-example/releases/download/v0.1.0/arsenal-example-v0.1.0-darwin-arm64.zip",
+            "sha256": "34460d7702d108c23bd15d3859f9c0a29fca44b8e867a2ee4814b79504523869",
+            "size_bytes": 3319229
+          },
+          "linux-amd64": {
+            "url": "https://github.com/jmount1992/arsenal-example/releases/download/v0.1.0/arsenal-example-v0.1.0-linux-amd64.zip",
+            "sha256": "7d8681182cd4d4f82d456d53877e216930c76f48c2cc070b29bbfb680dbfc046",
+            "size_bytes": 3573363
+          },
+          "linux-arm64": {
+            "url": "https://github.com/jmount1992/arsenal-example/releases/download/v0.1.0/arsenal-example-v0.1.0-linux-arm64.zip",
+            "sha256": "192f628b0a3a141cd72ee14b29dabe03559357f2f0356b358668b0295e0a3b81",
+            "size_bytes": 3220252
+          }
+        }
+      }
+    }
+  },
+  "runner": {
+    "latest": "0.1.0",
+    "versions": {
+      "0.1.0": {
+        "bundles": {
+          "darwin-amd64": {
+            "url": "https://github.com/jmount1992/arsenal-example/releases/download/v0.1.0/arsenal-example-runner-v0.1.0-darwin-amd64.zip",
+            "sha256": "ccc01974a0d78daf9745dffb0d3c94770ef7bdddf3a331698b2d41fbce6afb97",
+            "size_bytes": 3621935
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/jmount1992/arsenal-example/releases/download/v0.1.0/arsenal-example-runner-v0.1.0-darwin-arm64.zip",
+            "sha256": "3912518d5553f066e0bad1a6236277b42a8fae82fa34632ac1b93db8b768f013",
+            "size_bytes": 3315711
+          },
+          "linux-amd64": {
+            "url": "https://github.com/jmount1992/arsenal-example/releases/download/v0.1.0/arsenal-example-runner-v0.1.0-linux-amd64.zip",
+            "sha256": "484085886650a704b3341ff8da14cf10be1ae1e3696b2996de31db8c9a27a1c7",
+            "size_bytes": 3578197
+          },
+          "linux-arm64": {
+            "url": "https://github.com/jmount1992/arsenal-example/releases/download/v0.1.0/arsenal-example-runner-v0.1.0-linux-arm64.zip",
+            "sha256": "35de5025fc6cc8489449675492c56d949a11262b8cb553be0164fafed9140c96",
+            "size_bytes": 3210218
+          }
+        }
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "example-bash",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": {
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-bash-v0.1.0/example-bash-v0.1.0-darwin-amd64.zip",
+              "sha256": "81bc2a570ee64c48a06825971527fc36a622104e3982b4157a427161e767a42a",
+              "size_bytes": 1497
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-bash-v0.1.0/example-bash-v0.1.0-darwin-arm64.zip",
+              "sha256": "97b9c9b475946a612148db24dc78405ca34d02429ad74746c6be6ba3c2eb1e06",
+              "size_bytes": 1494
+            },
+            "linux-amd64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-bash-v0.1.0/example-bash-v0.1.0-linux-amd64.zip",
+              "sha256": "95f522d7d089a76759e55c5372620949ddc5e960533d428bdc20438d2e305845",
+              "size_bytes": 1498
+            },
+            "linux-arm64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-bash-v0.1.0/example-bash-v0.1.0-linux-arm64.zip",
+              "sha256": "3ec16152a36cc913ceeaae6c81c929cf0642a7eb6b83f24be842d123e7404c49",
+              "size_bytes": 1499
+            }
+          },
+          "access": "public",
+          "arsenal_runtime_api": "\u003e=0.1.0",
+          "description": "Example tool demonstrating runtime API usage",
+          "source_tree": "d094063cfd25338f7132ba2fda4187b54f693858"
+        }
+      }
+    },
+    {
+      "name": "example-go",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": {
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-go-v0.1.0/example-go-v0.1.0-darwin-amd64.zip",
+              "sha256": "cda9286c3ff6a76c5f0409babcec1d9bd206559b32af8e4f7772b78450d30521",
+              "size_bytes": 1764992
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-go-v0.1.0/example-go-v0.1.0-darwin-arm64.zip",
+              "sha256": "0c7df45a30cd87c99abbf4148bb03a2a42b3c668a06cc6824af60e3ae5f3e9d5",
+              "size_bytes": 1667074
+            },
+            "linux-amd64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-go-v0.1.0/example-go-v0.1.0-linux-amd64.zip",
+              "sha256": "26a8f6ef77d8c5053341fbac0b3e53448e888b1f483d086858ee59f936111e07",
+              "size_bytes": 1802832
+            },
+            "linux-arm64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-go-v0.1.0/example-go-v0.1.0-linux-arm64.zip",
+              "sha256": "767e907659c09a979ca871392e38550d12822b330549cbc8eb32c441840efa09",
+              "size_bytes": 1669081
+            }
+          },
+          "access": "developer",
+          "arsenal_runtime_api": "\u003e=0.1.0",
+          "description": "Example tool demonstrating runtime API usage from Go",
+          "source_tree": "9f4bf1491a4d43532fce5e941473af937b371a79"
+        }
+      }
+    },
+    {
+      "name": "example-python",
+      "latest": "0.1.0",
+      "versions": {
+        "0.1.0": {
+          "platforms": {
+            "darwin-amd64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-python-v0.1.0/example-python-v0.1.0-darwin-amd64.zip",
+              "sha256": "c68366fabeafc4b4a47e87b16224877abe21b56f1e5c1f5a992b7c7c3764c05b",
+              "size_bytes": 1791
+            },
+            "darwin-arm64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-python-v0.1.0/example-python-v0.1.0-darwin-arm64.zip",
+              "sha256": "53779de0303da59b5de1658bbb697fb6bdde41ac08e6534c13e42397054a6f81",
+              "size_bytes": 1794
+            },
+            "linux-amd64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-python-v0.1.0/example-python-v0.1.0-linux-amd64.zip",
+              "sha256": "2699a22b008d930182ff87cb979380ff7ddbfe079d266ac6d05e3c3237543900",
+              "size_bytes": 1792
+            },
+            "linux-arm64": {
+              "url": "https://github.com/jmount1992/arsenal-example/releases/download/example-python-v0.1.0/example-python-v0.1.0-linux-arm64.zip",
+              "sha256": "7033ac7fb87b535924ad03d6cc9d9bc523e4f85a06560a7a3540a94b98abd054",
+              "size_bytes": 1792
+            }
+          },
+          "access": "restricted",
+          "arsenal_runtime_api": "\u003e=0.1.0",
+          "description": "Example tool demonstrating runtime API usage from Python",
+          "source_tree": "dea7815728a85868480b9625e8b47236f8d65371"
+        }
+      }
+    }
+  ],
+  "access_tokens": {
+    "artifact": {
+      "url": "https://api.github.com/repos/jmount1992/arsenal-example/contents/access-tokens.zip?ref=arsenal-metadata",
+      "sha256": "45d62de981680e918e7b6bfc205f9c1676c4bccb002ddbff1af6f8cf586e7023",
+      "size_bytes": 1660
+    },
+    "tokens_json_sha256": "7a21d9a895a7ac577bff5e70557c6a136a4ed42a3ecab07a8441ef6df8b61301"
+  },
+  "expires": "2027-06-16T09:13:17Z"
+}
