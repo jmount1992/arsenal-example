@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "branding": {
+    "cli_name": "arsenal-example",
+    "display_name": "Arsenal Example"
+  },
+  "signing": {
+    "public_keys": [
+      "RWRkZXOMWxa0LvAtz072qK0csJZl0Kvi5JVmLerG6qxe+sAb4xNJmG5f"
+    ]
+  },
+  "registry": {
+    "repo": "jmount1992/arsenal-example",
+    "validity_days": 180
+  },
+  "access_tiers": {
+    "levels": [
+      "public",
+      "restricted",
+      "developer"
+    ],
+    "ci": {
+      "tier_secrets": {
+        "restricted": "ARSENAL_EXAMPLE_TIER_RESTRICTED",
+        "developer": "ARSENAL_EXAMPLE_TIER_DEVELOPER"
+      },
+      "token_validity_days": 180,
+      "passphrase": {
+        "min_length": 15
+      }
+    }
+  },
+  "security": {
+    "entrypoint": {
+      "require_admin_for_setup": true,
+      "require_admin_for_update": true,
+      "require_allowed_version": true
+    },
+    "rollback": {
+      "registry_refresh": "12h",
+      "require_registry": true
+    },
+    "access": {
+      "fail_closed": true,
+      "token_grace_period": "0s"
+    }
+  },
+  "session": {
+    "default_ttl": "15m"
+  }
+}

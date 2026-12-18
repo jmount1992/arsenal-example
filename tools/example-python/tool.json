@@ -1,0 +1,14 @@
+{
+  "language": "python",
+  "version": "0.1.0",
+  "access": "restricted",
+  "arsenal_runtime_api": ">=0.1.0",
+  "entrypoint": "bin/example-python",
+  "description": "Example tool demonstrating runtime API usage from Python",
+  "platforms": [
+    "linux-amd64",
+    "linux-arm64",
+    "darwin-amd64",
+    "darwin-arm64"
+  ]
+}

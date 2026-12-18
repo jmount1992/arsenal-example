@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Example tool showing the Arsenal runtime API from Python.
+
+Variables use this org's ARSENAL_EXAMPLE_ prefix (branding.env_prefix). Tools
+must use their own org's prefix, because the runner sets <PREFIX>_* variables.
+"""
+
+import os
+import platform
+import subprocess
+import sys
+
+
+def run_cmd(args):
+    """Run a command and return its stdout, or '<unavailable>' on failure."""
+    try:
+        result = subprocess.run(
+            args, capture_output=True, text=True, timeout=10
+        )
+        return result.stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return "<unavailable>"
+
+
+def main():
+    print("=== Example Python Tool ===")
+    print()
+
+    print("System Info:")
+    print(f"  Hostname: {platform.node()}")
+    print(f"  OS:       {platform.system()}")
+    print(f"  Arch:     {platform.machine()}")
+    print()
+
+    print("Runtime Environment:")
+    env_vars = [
+        "ARSENAL_EXAMPLE_TOOL_NAME",
+        "ARSENAL_EXAMPLE_TOOL_VERSION",
+        "ARSENAL_EXAMPLE_INSTALL_ROOT",
+        "ARSENAL_EXAMPLE_LOG_DIR",
+        "ARSENAL_EXAMPLE_RUNTIME_API",
+    ]
+    for var in env_vars:
+        print(f"  {var}: {os.environ.get(var, '<not set>')}")
+    print()
+
+    print("Runtime API:")
+
+    # The entrypoint sets <PREFIX>_BIN so tools can call runtime API subcommands
+    # back through it.
+    cli_bin = os.environ.get("ARSENAL_EXAMPLE_BIN", "arsenal-example")
+
+    plat = run_cmd([cli_bin, "runtime", "env", "platform"])
+    arch = run_cmd([cli_bin, "runtime", "env", "arch"])
+    print(f"  Platform: {plat}")
+    print(f"  Arch:     {arch}")
+
+    run_cmd([cli_bin, "runtime", "log", "info", "Example Python tool executed"])
+
+    reg_repo = run_cmd([cli_bin, "runtime", "config", "get", "registry.repo"])
+    print(f"  Registry: {reg_repo}")
+
+    print()
+    print(f"Arguments passed: {' '.join(sys.argv[1:])}")
+    print()
+    print("Done.")
+
+
+if __name__ == "__main__":
+    main()

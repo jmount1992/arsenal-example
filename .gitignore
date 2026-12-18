@@ -1,0 +1,6 @@
+# The old signing key folder; nothing reads it now. Never commit it
+credentials/
+
+/dist/
+
+__pycache__/

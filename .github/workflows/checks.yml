@@ -1,0 +1,66 @@
+name: Checks
+
+# Runs ./check on every pull request and on main. arsenal-dev and the check
+# tools come from the Arsenal commit pinned in release.yml, so the checks use
+# the same framework as a release.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # The commit message check compares with main, and the secret scan
+          # reads the whole history.
+          fetch-depth: 0
+
+      - name: Read the framework pin
+        id: pin
+        run: |
+          set -euo pipefail
+          SHA="$(sed -n 's|^ *uses: jmount1992/arsenal/\.github/workflows/org-release\.yml@\([0-9a-f]\{40\}\).*|\1|p' .github/workflows/release.yml)"
+          if [ -z "$SHA" ]; then
+            echo "::error::release.yml does not pin Arsenal's org-release.yml to a full commit SHA."
+            exit 1
+          fi
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout framework at pinned commit
+        uses: actions/checkout@v7
+        with:
+          repository: jmount1992/arsenal
+          ref: ${{ steps.pin.outputs.sha }}
+          path: .arsenal
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: .arsenal/go.mod
+
+      # The framework checkout is removed afterwards, so the secret scan reads
+      # only this repo's files.
+      - name: Install arsenal-dev and the check tools
+        run: |
+          set -euo pipefail
+          bash .arsenal/scripts/setup-dev.sh
+          .arsenal/build arsenal-dev
+          install -m 0755 .arsenal/bin/arsenal-dev "$HOME/.local/bin/arsenal-dev"
+          rm -rf .arsenal
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Check
+        run: ./check

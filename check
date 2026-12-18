@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# Runs this repository's checks: `./check` runs them all, `./check <name>` runs
+# one. Each check runs even if an earlier one fails; the command fails if any did.
+
+set -uo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+
+# The secret scan hides each secret it finds, and prints its file and commit.
+betterleaks_flags=(--no-banner --redact --verbose --legacy-print --log-level warn)
+
+validate() {
+	if ! command -v arsenal-dev >/dev/null 2>&1; then
+		echo 'arsenal-dev not found. Use the arsenal-dev that matches the pin in .github/workflows/release.yml.'
+		return 1
+	fi
+	arsenal-dev validate
+}
+
+# Checks the commits on this branch that are not on main.
+commits() {
+	if ! command -v commitlint >/dev/null 2>&1; then
+		echo "commitlint not found. Install it with: npm install -g @commitlint/cli @commitlint/config-conventional"
+		return 1
+	fi
+	local base
+	base=$(git rev-parse -q --verify main >/dev/null && echo main || echo origin/main)
+	if ! git rev-parse -q --verify "$base" >/dev/null; then
+		echo "commits: there is no main or origin/main to compare this branch with."
+		return 1
+	fi
+	if [ "$(git rev-list --count "$base..HEAD")" -gt 0 ]; then
+		commitlint --legacy-output --from "$base" --to HEAD || return 1
+	fi
+	echo "Every commit on this branch follows Conventional Commits."
+}
+
+# Scans the files git tracks or would track, then the git history.
+secrets() {
+	if ! command -v betterleaks >/dev/null 2>&1; then
+		echo "betterleaks not found. Install Betterleaks to run the secret scan: https://github.com/betterleaks/betterleaks"
+		return 1
+	fi
+	local found=0
+	# "--" ends the options, so a file named like one, such as --exit-code=0, is scanned as a file.
+	if git ls-files -z --cached --others --exclude-standard | xargs -0 betterleaks dir "${betterleaks_flags[@]}" --; then
+		echo "no leaks found (files)"
+	else
+		found=1
+	fi
+	# The release workflow writes the arsenal-metadata branch. Its registry.json
+	# holds checksums the scan takes for keys, so that branch is left out.
+	if betterleaks git "${betterleaks_flags[@]}" --log-opts="--exclude=refs/heads/arsenal-metadata --exclude=refs/remotes/*/arsenal-metadata --all" .; then
+		echo "no leaks found (history)"
+	else
+		found=1
+	fi
+	return "$found"
+}
+
+run() {
+	local passed="" failed="" name
+	for name in "$@"; do
+		echo "== $name"
+		if "$name"; then passed="$passed $name"; else failed="$failed $name"; fi
+		echo
+	done
+	if [ -n "$passed" ]; then echo "Passed:$passed"; fi
+	if [ -n "$failed" ]; then
+		echo "Failed:$failed"
+		return 1
+	fi
+}
+
+checks=(validate commits secrets)
+
+case "$*" in
+	"") run "${checks[@]}" ;;
+	validate | commits | secrets) run "$1" ;;
+	*)
+		printf -v names '%s | ' "${checks[@]}"
+		echo "usage: ./check [${names% | }]" >&2
+		exit 2
+		;;
+esac

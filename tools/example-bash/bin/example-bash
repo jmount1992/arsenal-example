@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Example tool showing the Arsenal runtime API.
+#
+# Variables use this org's ARSENAL_EXAMPLE_ prefix (branding.env_prefix). Tools
+# must use their own org's prefix, because the runner sets <PREFIX>_* variables.
+
+echo "=== Example Bash Tool ==="
+echo ""
+echo "System Info:"
+echo "  Hostname: $(hostname)"
+echo "  OS:       $(uname -s)"
+echo "  Arch:     $(uname -m)"
+echo ""
+
+echo "Runtime Environment:"
+echo "  ARSENAL_EXAMPLE_TOOL_NAME:    ${ARSENAL_EXAMPLE_TOOL_NAME:-<not set>}"
+echo "  ARSENAL_EXAMPLE_TOOL_VERSION: ${ARSENAL_EXAMPLE_TOOL_VERSION:-<not set>}"
+echo "  ARSENAL_EXAMPLE_INSTALL_ROOT: ${ARSENAL_EXAMPLE_INSTALL_ROOT:-<not set>}"
+echo "  ARSENAL_EXAMPLE_LOG_DIR:      ${ARSENAL_EXAMPLE_LOG_DIR:-<not set>}"
+echo "  ARSENAL_EXAMPLE_RUNTIME_API:  ${ARSENAL_EXAMPLE_RUNTIME_API:-<not set>}"
+echo ""
+
+echo "Runtime API:"
+
+# The entrypoint sets <PREFIX>_BIN so tools can call runtime API subcommands
+# back through it.
+CLI_BIN="${ARSENAL_EXAMPLE_BIN:-arsenal-example}"
+
+PLATFORM=$("$CLI_BIN" runtime env platform 2>/dev/null || echo "<unavailable>")
+ARCH=$("$CLI_BIN" runtime env arch 2>/dev/null || echo "<unavailable>")
+echo "  Platform: $PLATFORM"
+echo "  Arch:     $ARCH"
+
+"$CLI_BIN" runtime log info "Example tool executed" 2>/dev/null || true
+
+echo ""
+echo "Arguments passed: $*"
+echo ""
+echo "Done."

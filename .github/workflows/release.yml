@@ -1,0 +1,42 @@
+name: Release
+
+# Thin caller of Arsenal's reusable org release workflow. The framework comes
+# from the version pinned on the `uses:` line below (change it to update);
+# this repo owns only config/org/config.json, tools/ and optionally refused-versions.json.
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "build-only (artifacts only), draft (test releases; nothing goes live) or publish (main only)"
+        type: choice
+        options:
+          - build-only
+          - draft
+          - publish
+        default: build-only
+  # Every publish renews the registry and the access-token package, which each
+  # expire 180 days after it by default. Monthly, four runs in a row can be
+  # missed and both still have about a month left. 02:15 UTC on the 1st, off
+  # the hour, which GitHub says is when scheduled runs are most often delayed
+  # or dropped.
+  schedule:
+    - cron: "15 2 1 * *"
+
+# One publish at a time across the whole run, because each publish plans from
+# the registry the previous one left. Test runs (build-only, draft) never queue
+# behind publishes. A scheduled run has no inputs and always publishes.
+concurrency:
+  group: ${{ (github.event_name == 'schedule' || inputs.release == 'publish') && 'arsenal-publish' || format('arsenal-run-{0}', github.run_id) }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    permissions:
+      contents: write  # create tags and releases in this repo
+    uses: jmount1992/arsenal/.github/workflows/org-release.yml@725f235535447b06d21d73c2bc9502a9343b8aa6 # v0.1.0
+    with:
+      release: ${{ github.event_name == 'schedule' && 'publish' || inputs.release }}
+    # Passes SIGNING_PRIVATE_KEY and the tier passphrases named in
+    # access_tiers.ci.tier_secrets.
+    secrets: inherit
